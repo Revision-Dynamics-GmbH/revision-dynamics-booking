@@ -100,7 +100,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentCancellation do
       meeting_details = TemplateHelper.attendee_meeting_details(appointment_details, :attendee)
 
       mjml_content = """
-      #{Text.centered_text(dgettext("emails_booking_changes", "Dear %{name},\n\nthe following appointment has been cancelled and will not take place.", name: appointment_details.attendee_name), padding: "8px 0 16px 0")}
+      #{Text.centered_text(dgettext("emails_booking_changes", "Dear %{name},\n\nthe following appointment has been cancelled and will not take place.", name: Tymeslot.Emails.RdSalutation.name(appointment_details)), padding: "8px 0 16px 0")}
 
       #{MeetingComponents.meeting_details_table(meeting_details, locale)}
 
@@ -271,7 +271,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentCancellation do
     """
     #{dgettext("emails_booking_changes", "Appointment cancelled")}
 
-    #{dgettext("emails_booking_changes", "Dear %{name},", name: appointment_details.attendee_name)}
+    #{dgettext("emails_booking_changes", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(appointment_details))}
 
     #{dgettext("emails_booking_changes", "the following appointment has been cancelled and will not take place.")}
 

@@ -285,7 +285,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentRescheduled do
     dgettext(
       "emails_booking",
       "Dear %{name},\n\nour appointment has been moved. The new time is below; my calendar is already updated, and the revised invitation is attached to this email.",
-      name: appointment_details.attendee_name
+      name: Tymeslot.Emails.RdSalutation.name(appointment_details)
     )
   end
 
@@ -461,7 +461,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentRescheduled do
     """
     #{dgettext("emails_booking", "Appointment moved")}
 
-    #{dgettext("emails_booking", "Dear %{name},", name: appointment_details.attendee_name)}
+    #{dgettext("emails_booking", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(appointment_details))}
 
     #{attendee_text_intro(appointment_details, locale)}
 

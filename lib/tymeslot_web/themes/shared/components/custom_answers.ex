@@ -42,6 +42,8 @@ defmodule TymeslotWeb.Themes.Shared.Components.CustomAnswers do
 
   defp rows(snapshot, answers) do
     snapshot
+    # Revision Dynamics: the salutation question only shapes the email greeting.
+    |> Enum.reject(&(&1["id"] == "rd-anrede"))
     |> Enum.map(&{&1, render_answer(&1, answers[&1["id"]])})
     |> Enum.reject(fn {_question, rendered} -> rendered == "" end)
   end

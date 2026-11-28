@@ -113,7 +113,7 @@ msgstr "Hallo %{guest}, der Termin mit %{organizer}, zu dem %{booker} Sie eingel
 #: lib/tymeslot/emails/templates/appointment_rescheduled.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{guest},"
-msgstr "Sehr geehrte/r %{guest},"
+msgstr "Guten Tag %{guest},"
 
 #: lib/tymeslot/emails/templates/appointment_confirmation.ex
 #, elixir-autogen, elixir-format
@@ -122,7 +122,7 @@ msgid ""
 "\n"
 "thank you for your booking. The appointment is in my calendar, and the invitation for your calendar is attached to this email."
 msgstr ""
-"Sehr geehrte/r %{name},\n"
+"%{name},\n"
 "\n"
 "vielen Dank für Ihre Buchung. Der Termin ist in meinem Kalender eingetragen, die Einladung für Ihren Kalender hängt an dieser E-Mail."
 
@@ -133,7 +133,7 @@ msgid ""
 "\n"
 "our appointment has been moved. The new time is below; my calendar is already updated, and the revised invitation is attached to this email."
 msgstr ""
-"Sehr geehrte/r %{name},\n"
+"%{name},\n"
 "\n"
 "unser Termin wurde verschoben. Die neue Zeit steht unten; mein Kalender ist bereits angepasst, die geänderte Einladung hängt an dieser E-Mail."
 
@@ -142,7 +142,7 @@ msgstr ""
 #: lib/tymeslot/emails/templates/appointment_rescheduled.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{name},"
-msgstr "Sehr geehrte/r %{name},"
+msgstr "%{name},"
 
 #: lib/tymeslot/emails/templates/appointment_confirmation.ex
 #: lib/tymeslot/emails/templates/appointment_reminder.ex
@@ -777,7 +777,7 @@ msgstr "%{when}: %{meeting_type} mit %{name} findet nicht statt."
 #: lib/tymeslot/emails/templates/appointment_confirmation.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{name},\n\nI have confirmed your request. The appointment is in my calendar, and the invitation for your calendar is attached to this email."
-msgstr "Sehr geehrte/r %{name},\n\nich habe Ihre Anfrage bestätigt. Der Termin ist in meinem Kalender eingetragen, die Einladung für Ihren Kalender hängt an dieser E-Mail."
+msgstr "%{name},\n\nich habe Ihre Anfrage bestätigt. Der Termin ist in meinem Kalender eingetragen, die Einladung für Ihren Kalender hängt an dieser E-Mail."
 
 #: lib/tymeslot/emails/templates/appointment_confirmation.ex
 #, elixir-autogen, elixir-format

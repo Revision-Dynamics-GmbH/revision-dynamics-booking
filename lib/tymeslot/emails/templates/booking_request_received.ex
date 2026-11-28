@@ -145,7 +145,7 @@ defmodule Tymeslot.Emails.Templates.BookingRequestReceived do
   # The organiser writes in the first person, as in the confirmation.
   defp intro(meeting, kind),
     do:
-      dgettext("emails_booking_requests", "Dear %{name},", name: meeting.attendee_name) <>
+      dgettext("emails_booking_requests", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(meeting)) <>
         "\n\n" <> text_intro(meeting, kind)
 
   defp text_intro(_meeting, :booking) do
@@ -295,7 +295,7 @@ defmodule Tymeslot.Emails.Templates.BookingRequestReceived do
     """
     #{heading(kind)}
 
-    #{dgettext("emails_booking_requests", "Dear %{name},", name: meeting.attendee_name)}
+    #{dgettext("emails_booking_requests", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(meeting))}
 
     #{text_intro(meeting, kind)}
 

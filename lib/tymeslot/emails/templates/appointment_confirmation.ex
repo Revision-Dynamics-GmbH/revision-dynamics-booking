@@ -51,13 +51,13 @@ defmodule Tymeslot.Emails.Templates.AppointmentConfirmation do
             dgettext(
               "emails_booking",
               "Dear %{name},\n\nI have confirmed your request. The appointment is in my calendar, and the invitation for your calendar is attached to this email.",
-              name: appointment_details.attendee_name
+              name: Tymeslot.Emails.RdSalutation.name(appointment_details)
             ),
           else:
             dgettext(
               "emails_booking",
               "Dear %{name},\n\nthank you for your booking. The appointment is in my calendar, and the invitation for your calendar is attached to this email.",
-              name: appointment_details.attendee_name
+              name: Tymeslot.Emails.RdSalutation.name(appointment_details)
             )
 
       payment_receipt = PaymentBlocks.attendee_receipt(appointment_details)
@@ -306,7 +306,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentConfirmation do
     """
     #{dgettext("emails_booking", "Your appointment is confirmed.")}
 
-    #{dgettext("emails_booking", "Dear %{name},", name: appointment_details.attendee_name)}
+    #{dgettext("emails_booking", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(appointment_details))}
 
     #{if appointment_details[:request_title], do: dgettext("emails_booking", "I have confirmed your request. The appointment is in my calendar, and the invitation for your calendar is attached to this email."), else: dgettext("emails_booking", "thank you for your booking. The appointment is in my calendar, and the invitation for your calendar is attached to this email.")}
 

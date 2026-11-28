@@ -529,12 +529,32 @@ defmodule TymeslotWeb.Themes.Shared.PathHandlers do
   def organizer_scheduling_path(assigns) do
     case BookingPages.public_address(assigns[:organizer_profile]) do
       address when is_binary(address) and address != "" ->
-        with_query("/#{address}", reschedule_query(assigns[:meeting_uid], assigns[:locale]))
+        query = reschedule_query(assigns[:meeting_uid], assigns[:locale])
+
+        # Revision Dynamics: a reschedule opens the calendar of the booking own
+        # meeting type directly instead of an overview with one card on it.
+        case rd_reschedule_slug(assigns, query) do
+          slug when is_binary(slug) ->
+            with_query("/#{address}/#{slug}", Map.put(query, "step", "schedule"))
+
+          nil ->
+            with_query("/#{address}", query)
+        end
 
       _other ->
         "/"
     end
   end
+
+  defp rd_reschedule_slug(%{meeting: %{meeting_type_id: type_id}}, %{"reschedule_meeting_uid" => _uid})
+       when is_integer(type_id) do
+    case Tymeslot.Repo.get(Tymeslot.MeetingTypes.MeetingTypeSchema, type_id) do
+      %{slug: slug} when is_binary(slug) and slug != "" -> slug
+      _other -> nil
+    end
+  end
+
+  defp rd_reschedule_slug(_assigns, _query), do: nil
 
   defp reschedule_query(uid, locale) when is_binary(uid) and uid != "" do
     Map.reject(%{"reschedule_meeting_uid" => uid, "locale" => locale}, fn {_key, value} ->

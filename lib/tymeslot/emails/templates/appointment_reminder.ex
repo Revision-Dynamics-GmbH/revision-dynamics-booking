@@ -37,7 +37,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentReminder do
       mjml_content = """
       #{MeetingComponents.time_alert_badge(@intent, appointment_details.time_until)}
 
-      #{Text.centered_text(dgettext("emails_booking", "Dear %{name},", name: appointment_details.attendee_name) <> "\n\n" <> dgettext("emails_booking", "I look forward to our conversation."), padding: "8px 0 16px 0")}
+      #{Text.centered_text(dgettext("emails_booking", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(appointment_details)) <> "\n\n" <> dgettext("emails_booking", "I look forward to our conversation."), padding: "8px 0 16px 0")}
 
       #{MeetingComponents.meeting_details_table(meeting_details, locale)}
 
@@ -296,7 +296,7 @@ defmodule Tymeslot.Emails.Templates.AppointmentReminder do
     """
     #{dgettext("emails_booking", "REMINDER: your appointment starts in %{time_until}.", time_until: appointment_details.time_until)}
 
-    #{dgettext("emails_booking", "Dear %{name},", name: appointment_details.attendee_name)}
+    #{dgettext("emails_booking", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(appointment_details))}
 
     #{dgettext("emails_booking", "I look forward to our conversation.")}
 

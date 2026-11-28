@@ -580,7 +580,7 @@ msgstr "Ihre Anfrage ist eingegangen."
 #: lib/tymeslot/emails/templates/booking_request_received.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{name},"
-msgstr "Sehr geehrte/r %{name},"
+msgstr "%{name},"
 
 #: lib/tymeslot/emails/templates/booking_request_received.ex
 #, elixir-autogen, elixir-format

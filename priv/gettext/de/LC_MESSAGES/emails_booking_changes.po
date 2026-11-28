@@ -206,7 +206,7 @@ msgstr "Hallo %{guest} - der Termin mit %{organizer}, zu dem %{booker} Sie einge
 #: lib/tymeslot/emails/templates/appointment_cancellation.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{guest},"
-msgstr "Sehr geehrte/r %{guest},"
+msgstr "Guten Tag %{guest},"
 
 #: lib/tymeslot/emails/templates/booking_payment_refunded.ex
 #, elixir-autogen, elixir-format
@@ -220,7 +220,7 @@ msgid ""
 "\n"
 "the following appointment has been cancelled and will not take place."
 msgstr ""
-"Sehr geehrte/r %{name},\n"
+"%{name},\n"
 "\n"
 "der folgende Termin wurde abgesagt und findet nicht statt."
 
@@ -237,7 +237,7 @@ msgstr "Hallo %{name}, Ihre Zahlung in Höhe von %{amount} wurde vollständig er
 #: lib/tymeslot/emails/templates/appointment_cancellation.ex
 #, elixir-autogen, elixir-format
 msgid "Dear %{name},"
-msgstr "Sehr geehrte/r %{name},"
+msgstr "%{name},"
 
 #: lib/tymeslot/emails/templates/booking_payment_refunded.ex
 #, elixir-autogen, elixir-format

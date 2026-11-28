@@ -37,6 +37,9 @@ defmodule Tymeslot.CustomFields.AnswerRenderer do
     answers = Map.get(details, :custom_field_answers) || %{}
 
     (Map.get(details, :custom_fields_snapshot) || [])
+    # Revision Dynamics: the salutation question only shapes the greeting
+    # (Tymeslot.Emails.RdSalutation) and is not listed as an answer.
+    |> Enum.reject(&(&1["id"] == "rd-anrede"))
     |> Enum.map(&{&1["label"] || "", render(&1, answers[&1["id"]])})
     |> Enum.reject(fn {_label, rendered} -> rendered == "" end)
   end

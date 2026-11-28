@@ -74,7 +74,7 @@ defmodule Tymeslot.Emails.Templates.BookingRequestOutcome do
       #{Text.section_title(requested_time_title(kind))}
       #{MeetingComponents.meeting_details_table(details, locale)}
 
-      #{Text.centered_text(dgettext("emails_booking_requests", "Dear %{name},", name: meeting.attendee_name) <> "\n\n" <> explanation({variant, kind}, meeting), padding: "16px 0")}
+      #{Text.centered_text(dgettext("emails_booking_requests", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(meeting)) <> "\n\n" <> explanation({variant, kind}, meeting), padding: "16px 0")}
 
       #{reason_block({variant, kind}, meeting)}
 
@@ -286,7 +286,7 @@ defmodule Tymeslot.Emails.Templates.BookingRequestOutcome do
     """
     #{headline(outcome)}
 
-    #{dgettext("emails_booking_requests", "Dear %{name},", name: meeting.attendee_name)}
+    #{dgettext("emails_booking_requests", "Dear %{name},", name: Tymeslot.Emails.RdSalutation.name(meeting))}
 
     #{explanation(outcome, meeting)}
 
