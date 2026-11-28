@@ -61,7 +61,7 @@ defmodule Tymeslot.Emails.Shared.Meeting.ActionsBar do
 
       offered ->
         """
-        #{bar(intent, title, offered)}
+        #{button_row(title, offered)}
 
         #{footer(Keyword.get(opts, :footer))}
         """
@@ -102,6 +102,46 @@ defmodule Tymeslot.Emails.Shared.Meeting.ActionsBar do
           css-class="mobile-text"
         >
           #{lead}#{links}
+        </mj-text>
+      </mj-column>
+    </mj-section>
+    """
+  end
+
+  # Revision Dynamics (28.11.2026, Tim: "als Buttons nebeneinander"): under a
+  # section title the actions are a sentence on its own line and below it
+  # outlined buttons side by side, calmer than the solid primary button. Each
+  # is an inline-block link (48 px high, 8 px corners like the website's
+  # `.btn`) so the row wraps on a narrow phone. Colours are the product tone's
+  # deep text colour, which the dark-mode sheet maps like every other link.
+  defp button_row(title, actions) do
+    colour = Tokens.tone().accent_deep
+
+    buttons =
+      Enum.map_join(actions, "", fn action ->
+        safe_text = Sanitise.sanitize_for_email(action.text)
+        safe_url = Sanitise.sanitize_url(action.url)
+
+        ~s(<a href="#{safe_url}" style="display: inline-block; margin: 0 8px 8px 0; padding: 13px 20px; border: 1.5px solid #{colour}; border-radius: 8px; color: #{colour}; font-family: #{Tokens.heading_font_family()}; font-size: 16px; font-weight: 600; line-height: 19px; text-decoration: none; white-space: nowrap;">#{safe_text}</a>)
+      end)
+
+    lead =
+      case title do
+        nil -> ""
+        title -> ~s(<div style="margin: 0 0 12px 0;">#{Sanitise.sanitize_for_email(title)}</div>)
+      end
+
+    """
+    <mj-section padding="20px 0 0 0">
+      <mj-column>
+        <mj-text
+          align="left"
+          font-size="#{Styles.font_size(:md)}"
+          line-height="1.6"
+          color="#{Styles.ink_soft()}"
+          css-class="mobile-text"
+        >
+          #{lead}#{buttons}
         </mj-text>
       </mj-column>
     </mj-section>
